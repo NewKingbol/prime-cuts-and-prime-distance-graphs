@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint and repository."
+title: "Prime cuts on circles and prime-distance graphs"
+authors:
+  - family-names: Kingbol
+    given-names: "New"
+    name-particle: ""
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/NewKingbol/prime-cuts-and-prime-distance-graphs"
+license: "MIT"
+preferred-citation:
+  type: unpublished
+  title: "Prime cuts on circles and prime-distance graphs"
+  authors:
+    - family-names: Kingbol
+      given-names: "New"
+  year: 2026
+  url: "https://github.com/NewKingbol/prime-cuts-and-prime-distance-graphs"

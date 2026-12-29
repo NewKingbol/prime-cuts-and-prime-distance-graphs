@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[inner=29mm,outer=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{booktabs,tikz,fancyhdr,caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,width=.94\linewidth}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\usepackage[hidelinks,pdftitle={Prime cuts on circles and prime-distance graphs},pdfauthor={New Kingbol}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\textsc{New Kingbol}}
+\fancyhead[CO]{\small\textsc{Prime cuts on circles and prime-distance graphs}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{1pt}
+\linespread{1.03}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pc}{\kappa}
+\newcommand{\head}[2]{\par\bigskip\phantomsection\addcontentsline{toc}{section}{#1. #2}\begin{center}\normalsize\bfseries #1.\enspace #2\end{center}\nobreak}
+\definecolor{ink}{RGB}{21,63,89}
+\definecolor{rust}{RGB}{157,65,27}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Prime cuts on circles and prime-distance graphs\par}
+\vspace{9pt}
+{\large\textsc{New Kingbol}\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}
+\item\small \textbf{Abstract.}\enspace
+A prime cut splits a circle into two arcs of prime integer lengths.
+We ask how many circumferences suffice to supply every edge length
+in an injective integer labeling of a graph. We characterize the
+bipartite graph families supported by one fixed circumference and
+give a finite test for reflected constructions on cyclic graphs.
+Three cuts, $2+3$, $5+13$ and $7+11$, suffice for every generalized
+Petersen graph $P(n,2)$ and $P(n,3)$ with $n\ge5$. This proves
+two conjectures of Parthiban, Samdanielthompson, Pir and Ul Haq.
+We determine the minimum number of circumferences in both families
+and the logarithmic count of graphs with distinct prime distances.
+\end{list}
+
+\head{1}{Prime cuts and integer labels}
+
+A chord between two gaps in a circle of eighteen equally spaced
+points can leave five points on one side and thirteen on the other.
+The same circle also admits the split $7+11$. These two splits give
+four possible directed lengths. Can a small collection of circles
+supply the edge lengths of graphs of arbitrarily large order?
+
+Write $\PP$ for the primes. For an integer $M\ge4$ a \emph{cut type}
+is an unordered decomposition $M=p+q$ with $p,q\in\PP$. Its two
+orientations give the lengths $p$ and $q$, which coincide for a
+diameter. Thus the sets of lengths and shorter representatives are
+\begin{equation}\label{arcs}
+ \A_M=\{p\in\PP:M-p\in\PP\},\qquad
+ \C_M=\{p\in\A_M:2p\le M\}.
+\end{equation}
+The reflection $p\mapsto M-p$ acts on $\A_M$. Rotating the cut
+changes its position while preserving its type.
+
+All graphs here are finite, simple and undirected. A set $\mathcal M$
+of circumferences \emph{supports} $G$ if some injection
+$f:V(G)\to\Z$ satisfies
+\[
+ |f(x)-f(y)|\in\bigcup_{M\in\mathcal M}\A_M
+ \qquad\text{for every }xy\in E(G).
+\]
+Labels live on the integer line. For an edge supported by $M$,
+reducing its endpoints modulo $M$ realizes a prime cut on the circle.
+Different vertices may have the same residue. Define $\pc(G)$ as the
+least size of a finite supporting set, with value $\infty$ if none
+exists. A graph has finite $\pc$ exactly when it is a prime-distance
+graph in the sense of Laison, Starr and Walker~\cite{LSW}, since
+$p\in\A_{p+2}$ for every prime $p$.
+
+For $i\in\Z/n\Z$ the vertices of $P(n,k)$ are $v_i,u_i$ and
+its edges are $v_iv_{i+1},v_iu_i,u_iu_{i+k}$. Following~\cite{Pir},
+we use these rules also for $P(5,3)=P(5,2)$ and suppress repeated
+inner edges in $P(6,3)$.
+
+\begin{thm}\label{fold}
+For every $n\ge5$ and $k\in\{2,3\}$, the pair of circumferences
+$5,18$ supports $P(n,k)$. Moreover,
+\[
+ \pc(P(n,2))=2,\qquad
+ \pc(P(n,3))=
+ \begin{cases}2& n\text{ odd},\\1& n\text{ even}.\end{cases}
+\]
+One fixed circumference, $730606$, suffices in the even case for
+jump three.
+\end{thm}
+
+The two conjectures in~\cite[p.~1007]{Pir} ask for prime-distance
+labelings for jump two at every $n\ge5$ and jump three at every odd
+$n\ge5$. The authors already proved existence for even $n>5$ at
+jump three. Pir and Parthiban restated the conjectures in~\cite{Chapter}.
+Theorem~\ref{fold} uses the same six permitted lengths for both
+families, independently of $n$. Sections 4 and 5 give the constructions
+and lower bounds. Section 6 treats three questions of Sripathy
+et al.~\cite{Sri}, including a counting result for distinct lengths.
+
+\head{2}{Separation on a circle}
+
+Place $M$ points in cyclic order, with $g_i$ the gap immediately before
+point $i$. A line through two gaps, called a wall, gives an unordered
+bipartition of the points. We identify walls giving the same partition.
+The two changes of side recover the gaps, so the resulting walls are
+in bijection with unordered pairs of distinct gaps. The sides have
+sizes $p$ and $M-p$ when the gaps are $p$ steps apart.
+
+Allow a set $D$ of primes to be deleted. A type survives if both
+summands lie outside $D$. Write the set of all surviving lengths as
+$\A_M(D)=\{p\in\A_M:\{p,M-p\}\cap D=\varnothing\}$ and let
+$r=|\A_M(D)|$. If $u$ types survive, then
+\[
+ r=2u-\one_{\{M/2\in\PP\setminus D\}}.
+\]
+For each wall choose either side as positive. A point's binary record
+indicates membership in the positive sides. The Hamming distance of
+two records counts the walls separating the points.
+
+\begin{prop}\label{wall}
+The surviving gap graph is $r$-regular with $Mr/2$ edges. Each
+unequal type contributes a spanning cycle and an equal type contributes
+a perfect matching. For $M=2m$, the largest attainable minimum distance
+between point records using $t$ distinct surviving walls is
+\[
+             \left\lfloor t/m\right\rfloor
+             \qquad (0\le t\le mr).
+\]
+If $r>0$, there are exactly $r$ separating families of $m$ walls
+using a single type. Together they partition the surviving walls.
+\end{prop}
+
+\begin{proof}
+The neighbors of $g_i$ are $g_{i+p}$ for $p\in\A_M(D)$. For an
+unequal type $p+q=M$ we have $\gcd(p,M)=\gcd(p,q)=1$. Successive
+addition of $p$ visits every gap, with $q$ tracing the same cycle
+backwards. The equal type acts by a half-turn. Each wall separates
+exactly two adjacent pairs, so minimum distance $a$ requires
+$2ma\le 2t$.
+
+For $M=2m$ and $p<q$, the smaller prime is odd. Write $p=2s+1$.
+Take the walls $\{g_{2j},g_{2j+p}\}$ for $j\in\Z/m\Z$, choosing
+the $p$ consecutive points beginning at $2j$ as positive. The sets of
+positive coordinates of points $2i$ and $2i+1$ are respectively
+\[
+ \{i-s,\ldots,i\},\qquad \{i-s+1,\ldots,i\}\pmod m .
+\]
+Both are nonempty proper cyclic intervals. Their sizes determine
+parity and the unique element whose successor is missing determines
+$i$. Shifting the starting gaps by one gives the second family.
+For a diameter, the shorter route between distinct points crosses
+between one and $m$ consecutive gaps. No two of these are opposite,
+so a diameter through any one of them separates the points.
+
+A separating family of size $m$ must use each gap once, hence is a
+perfect matching. An even cycle has just its two alternating perfect
+matchings, and the diameter type has one. Finally take
+$\lfloor t/m\rfloor$ entire families and any remaining walls needed
+to reach $t$. Each full family contributes at least one separation
+to every pair, attaining the upper bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.93]
+\foreach \shift/\len/\lab in {0/5/{5+13},5/7/{7+11}}{
+ \begin{scope}[shift={(\shift,0)}]
+ \draw[ink] (0,0) circle (1.54);
+ \foreach \i in {0,...,17}{
+   \coordinate (g\i) at ({90-20*\i}:1.54);
+   \fill[ink] ({80-20*\i}:1.54) circle(1.45pt);
+ }
+ \foreach \i in {0,2,...,16}{
+   \pgfmathtruncatemacro{\j}{mod(\i+\len,18)}
+   \draw[rust,line width=.55pt] (g\i)--(g\j);
+ }
+ \node at (0,-1.93) {$\lab$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Two families of nine walls on eighteen points. Each
+family separates all points. Rotation by one gap gives the other
+nine walls of the same type.}\label{fig:wall}
+\end{figure}
+
+For $D=\varnothing$ and even $M$, existence of a prime cut,
+positivity of the degree and separation by $M/2$ prime walls are
+therefore equivalent. In particular the diameter alone can separate
+every pair even when the gap graph is disconnected.
+
+\head{3}{Reflections, chord lengths and deletion}
+
+On a circle of circumference $M$ and radius $R=M/(2\pi)$, choose gap
+midpoints at unit arc spacing. The angle subtended by an oriented arc
+$p$ is $2\pi p/M$. Its chord length in units of $R$ is
+$w_p=2\sin(\pi p/M)=w_{M-p}$. Let $B$ consist of the primes outside
+$D$ in $[2,M-2]$ and put
+\[
+ H(t)=\sum_{p\in B} w_p\exp(2\pi i tp/M),\qquad 0\le t<M .
+\]
+
+\begin{prop}\label{chord}
+The total squared chord length over surviving orientations satisfies
+\begin{equation}\label{energy}
+ \sum_{p\in\A_M(D)} w_p^2
+ =\sum_{p\in B} w_p^2-\frac{2}{M}\sum_{t=0}^{M-1}
+      \bigl(\operatorname{Im} H(t)\bigr)^2 .
+\end{equation}
+\end{prop}
+\begin{proof}
+Averaging $\exp(2\pi i ta/M)$ over $t$ gives one for $M\mid a$ and
+zero otherwise. In $|H|^2$ the only contributing terms have $p=q$.
+In $H^2$ they have $p+q=M$ since $0<p+q<2M$. Hence
+\[
+ \frac1M\sum_t |H(t)|^2=\sum_{p\in B}w_p^2,\qquad
+ \frac1M\sum_t H(t)^2=\sum_{p\in\A_M(D)}w_p w_{M-p}.
+\]
+Apply $\operatorname{Re}(z^2)=|z|^2-2(\operatorname{Im}z)^2$.
+\end{proof}
+
+Every weight on $B$ is positive. With $D=\varnothing$, proving that
+the subtracted term in~\eqref{energy} is strictly smaller than the
+first term for every even $M\ge4$ is exactly the binary Goldbach
+problem. The identity gives the non-strict inequality. Strictness
+for all such $M$ remains open.
+
+For a fixed $M$ the types are disjoint as sets of primes, so deleting
+$s$ specified types costs exactly $s$ primes. With several circles,
+the same deletion can affect more than one type.
+
+\begin{prop}\label{deletion}
+For two different circumferences $M<N$, draw an edge on the summands
+of each type, with a loop at an equal split. Let $L$ be the loop
+vertices. After removing $L$ and all incident edges the components
+are paths. If their vertex counts are $a_1,\ldots,a_j$, the least
+number of primes whose deletion erases both circles is
+\[
+             |L|+\sum_{i=1}^j \lfloor a_i/2\rfloor .
+\]
+\end{prop}
+\begin{proof}
+A loop forces its vertex into every deletion set. The remaining
+graph is the union of two matchings. A cycle would alternate between
+them. Starting with an $M$-edge, each pair of steps sends
+$x\mapsto M-x\mapsto N-M+x$, a strict increase. Hence no cycle
+closes. A path on $a$ vertices has $\lfloor a/2\rfloor$ disjoint
+edges and deleting the even positions in path order meets every edge.
+\end{proof}
+
+For $18$ and $20$ the paths are $5,13,7,11$ and $3,17$. Three
+deletions suffice, for example $13,11,17$, compared with four if
+one pays for the two circles separately. Three circles can already
+give a triangle, since the pairs of $3,5,7$ have sums $8,10,12$.
+
+\head{4}{A single circumference and bandwidth}
+
+The bandwidth of a graph is the least $B$ for which its vertices
+can be ordered so that adjacent positions differ by at most $B$.
+To allow two vertices in one column, use a proper coloring
+$\epsilon:V(G)\to\{0,1\}$ and an integer column $c(x)$ for each
+vertex. Require the pairs $(c(x),\epsilon(x))$ to be distinct.
+
+\begin{thm}\label{band}
+A family of bipartite graphs is supported by one fixed circumference
+if and only if its bandwidths are bounded. For families of graphs
+of minimum degree at least three, the existence of one fixed
+circumference is equivalent to bipartiteness of every member and
+bounded bandwidth.
+\end{thm}
+
+\begin{proof}
+If one circumference $M$ works, order vertices by increasing label.
+Since distinct integers differ by at least one, the rank difference
+along an edge is at most its length, hence at most $M-2$.
+
+Suppose a supported graph has minimum degree at least three.
+A vertex of least label needs at least three different positive
+lengths. For odd $M$ a prime pair must include $2$, giving at most
+two lengths. For $M=4$ only length $2$ occurs. For even $M>4$ all
+lengths are odd, so label parity is a proper two-coloring.
+
+Conversely, suppose adjacent columns differ by at most $B\ge1$.
+A bandwidth ordering always supplies such columns. Choose an
+arithmetic progression of odd primes
+\[
+                   a+jd,\qquad -B\le j\le B,\qquad d>0 .
+\]
+This is possible by the Green--Tao theorem~\cite{GT}, taking a
+longer progression and dropping the first term if necessary.
+The step $d$ is even. Assign the integer
+\begin{equation}\label{column}
+                 f(x)=d\,c(x)+a\,\epsilon(x).
+\end{equation}
+Parity recovers the color, and then the label recovers the column.
+For colors $0,1$ at $x,y$ the difference $f(y)-f(x)$ is the
+positive prime $a+jd$, with $j=c(y)-c(x)$. Its reflection about $a$
+is the prime $a-jd$. Thus $2a$ works for the entire family.
+\end{proof}
+
+The bipartite construction in~\cite[Theorem~1]{LSW} uses a prime
+progression whose length depends on the part sizes. Here only
+differences between adjacent columns matter. This allows the number
+of columns to grow while the progression stays fixed.
+
+\begin{cor}\label{even}
+The circumference $730606$ supports $P(n,3)$ for every even $n\ge6$.
+\end{cor}
+\begin{proof}
+Give $v_i$ color $i\bmod 2$ and $u_i$ the opposite color. This works
+across the wrap because $n$ is even and both jumps are odd. Give
+$v_i,u_i$ the same column
+\[
+ c_i=\begin{cases}
+        2i&2i<n,\\
+        2(n-1-i)+1&2i\ge n .
+      \end{cases}
+\]
+The list consists of increasing evens followed by decreasing odds.
+Consecutive columns differ by at most two, including the last and
+first. A jump of three changes the column by at most six.
+For $B=6$ take $a=365303$ and $d=60060$ in~\eqref{column}.
+The thirteen numbers $4943+60060t$ for $0\le t\le12$ are prime.
+This can be checked by trial division through $851$, since
+$852^2>725663$. The Lean proof checks the least prime factors.
+\end{proof}
+
+For $P(n,2)$ the five vertices $v_0,v_1,v_2,u_2,u_0$ form a
+cycle in that order. For odd $n$, the outer ring of $P(n,3)$
+is an odd cycle. All these graphs are cubic. The least-label
+argument in Theorem~\ref{band} therefore forces at least two
+circumferences in every one of these cases.
+
+\head{5}{A finite reflection test}
+
+Consider graphs with vertices $b_i$, where $b$ ranges over a fixed
+finite set of rows and $i\in\Z/n\Z$. Each edge rule $(b,c,d)$ joins
+$b_i$ to $c_{i+d}$ for all $i$, with $0\le d\le k$. Fix a positive
+block size $k$, an integer $Q>0$, and offsets $T_{s,b}[t]$ for
+$s\in\{L,R\}$ and $0\le t<k$. The offsets may depend on $n\bmod 2k$.
+For $0\le i<n$, put
+\begin{equation}\label{formula}
+ (s,j)=
+ \begin{cases}
+ (L,i)&i<\lfloor n/2\rfloor,\\
+ (R,n-1-i)&i\ge\lfloor n/2\rfloor,
+ \end{cases}
+ \qquad f_n(b_i)=Q\lfloor j/k\rfloor+T_{s,b}[j\bmod k].
+\end{equation}
+
+\begin{lem}\label{transfer}
+Suppose for each residue class all the offsets in~\eqref{formula}
+are distinct members of $\{0,\ldots,Q-1\}$. The labels are injective.
+If all edge lengths belong to a fixed set $S$ for $4k\le n<6k$,
+then they belong to $S$ for every $n\ge4k$.
+\end{lem}
+\begin{proof}
+The residue modulo $Q$ recovers $s,b$ and $j\bmod k$. The quotient
+recovers $\lfloor j/k\rfloor$, hence $j$ and the original index $i$.
+For $n\ge4k$ put $N=n+2k$. The table of offsets is the same at
+both sizes. For every row $b$ we have
+\begin{align*}
+ f_N(b_i)&=f_n(b_i)                       &&(0\le i<2k),\\
+ f_N(b_i)&=Q+f_n(b_{i-k})                 &&(k\le i<n+k),\\
+ f_N(b_i)&=f_n(b_{i-2k})                  &&(n\le i<N).
+\end{align*}
+Indeed the pivot increases by $k$. In the middle range the folded
+index increases by exactly $k$, whether the vertex lies to the left
+or to the right of the pivot. At the two ends the folded index
+is preserved.
+
+For an edge starting at $i<k$, both ends use the first identity.
+If $i\ge k$ and $i+d<n+k$, both ends use the middle one and the
+added $Q$ cancels. Otherwise $i\ge n$ because $d\le k$. Use the
+last identity at the initial end and also at the terminal end
+unless the edge wraps. Upon wrapping the terminal index is
+$i+d-N<k$, so the first identity applies there. The corresponding
+edge at size $n$ starts at $i-2k$ and ends at
+$(i-2k+d)\bmod n$. Thus each new length occurs at size $n$.
+The interval $[4k,6k)$ starts the induction in every residue class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fold}, continued]
+For rows $v,u$ use the rules $(v,v,1)$, $(v,u,0)$ and $(u,u,k)$.
+Our three cut types $2+3$, $5+13$ and $7+11$ give
+\[
+ S=\A_5\cup\A_{18}=\{2,3,5,7,11,13\}.
+\]
+Use $Q=13$. Then an inner jump staying on one side of the pivot
+and away from the wrap has length $13$. The remaining constraints
+are encoded by Table~\ref{tab:fold}. For $n=5$ use the jump-two
+offsets for both graphs, since $3\equiv-2\pmod5$.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{cc cccc}
+\toprule
+$k$&$r$&$T_{L,v}$&$T_{L,u}$&$T_{R,v}$&$T_{R,u}$\\
+\midrule
+2&0&$(0,2)$&$(7,4)$&$(3,5)$&$(1,10)$\\
+2&1&$(0,11)$&$(7,4)$&$(3,5)$&$(1,2)$\\
+2&2&$(3,5)$&$(0,12)$&$(6,8)$&$(1,11)$\\
+2&3&$(0,11)$&$(7,8)$&$(3,5)$&$(10,2)$\\
+\midrule
+3&0&$(0,5,2)$&$(7,8,4)$&$(3,6,9)$&$(1,11,12)$\\
+3&1&$(2,5,10)$&$(9,8,12)$&$(0,3,6)$&$(7,1,11)$\\
+3&2&$(0,11,6)$&$(2,9,4)$&$(3,10,5)$&$(1,12,7)$\\
+3&3&$(1,12,9)$&$(4,7,2)$&$(3,8,11)$&$(0,5,6)$\\
+3&4&$(0,3,10)$&$(2,1,12)$&$(5,8,11)$&$(7,6,9)$\\
+3&5&$(1,4,9)$&$(8,7,12)$&$(3,0,11)$&$(10,5,6)$\\
+\bottomrule
+\end{tabular}
+\caption{Offsets for $r=n\bmod 2k$, indexed from zero. All $4k$
+entries of a given row have distinct residues modulo 13.}\label{tab:fold}
+\end{table}
+
+For each $5\le n<6k$ substitute the indicated offsets and reduce
+indices modulo $n$ before taking the differences. The calculation
+to check for each $0\le i<n$ is
+\[
+ \big\{|f_n(v_i)-f_n(v_{i+1})|,\ |f_n(v_i)-f_n(u_i)|,\
+                        |f_n(u_i)-f_n(u_{i+k})|\big\}\subseteq S .
+\]
+For example, $n=7,k=3$ yields
+\[
+ f_7(v_i)=(2,5,10,13,6,3,0)_i,\qquad
+ f_7(u_i)=(9,8,12,20,11,1,7)_i .
+\]
+The outer, spoke and inner lengths in this example form the sets
+$\{2,3,5,7\}$, $\{2,3,5,7\}$ and $\{2,3,5,7,11,13\}$,
+respectively. The kernel checks the three families and injectivity
+at all seven initial orders for jump two and thirteen for jump three.
+Lemma~\ref{transfer} now supplies all larger orders. Together with
+Section 4 this proves the asserted minima.
+\end{proof}
+
+\head{6}{Consequences of the exceptional length two}
+
+The only prime distance between integers of the same parity is two.
+We first apply this constraint locally, then count all graphs for
+which edge lengths can be made distinct.
+
+\begin{prop}\label{books}
+Take three copies of the graph consisting of an edge and three
+additional vertices adjacent to both its ends. Identify one end
+of the edge in all three copies, keeping the other vertices disjoint.
+The resulting graph has no prime-distance labeling.
+\end{prop}
+\begin{proof}
+Translate the common vertex to zero. In each copy let $x$ denote
+the other endpoint of the original edge. If all four labels besides
+zero were odd, the three additional vertices would have to use the
+two labels $x-2,x+2$. Hence every copy needs an even neighbor of
+zero. Only $-2,2$ are available, so three disjoint copies away
+from zero are impossible.
+\end{proof}
+
+Conjecture 3.10 of~\cite{Sri} calls the replacement graph bipartite
+and denotes it by $K_{1,n,1}$. Under standard complete multipartite
+notation this graph contains triangles. With the singleton parts
+as the ends of the replaced edge, the graph in the conjecture
+contains the configuration in Proposition~\ref{books} for every $n\ge3$.
+If the replacement instead consists of $n$ two-edge paths with
+the original edge removed, the resulting graph is bipartite and
+Theorem~\ref{band} applied to that graph gives a labeling.
+
+\begin{prop}\label{limit}
+For every $r\ge5$ there is a connected noncomplete graph with a
+unique limit graph $K_r$. This gives counterexamples to
+Conjecture 3.35 of~\cite{Sri}.
+\end{prop}
+\begin{proof}
+In Definition 3.33 of~\cite{Sri} one minimizes the order and size
+of a connected induced graph on $S$ with
+$\bigcup_{x\in S}N(x)=V(G)$, using open neighborhoods. Attach
+one private leaf to each vertex of $K_r$. Every leaf forces its
+unique neighbor into $S$. The original clique already meets the
+neighborhood condition and induces a connected graph, so it is
+the unique minimum. Integer labels modulo four give a proper
+four-coloring of any prime-distance graph, since no prime is
+divisible by four. Therefore $K_r$ has no such labeling.
+\end{proof}
+
+A prime-distance labeling is \emph{distinct} when different edges
+receive different lengths. Let $a_N$ count graphs on $[N]$ with such
+a labeling, and let $b_N$ count the connected ones.
+
+\begin{thm}\label{count}
+As $N\to\infty$, both $\log_2 a_N$ and $\log_2 b_N$ equal
+\[
+             \lfloor N^2/4\rfloor+N+O(\log N).
+\]
+In particular the proportion admitting a distinct prime-distance
+labeling tends to zero, for all graphs and also within connected
+graphs, as asked in Conjecture 3.37 of~\cite{Sri}.
+\end{thm}
+\begin{proof}
+Split the vertices according to the parity of a witnessing labeling.
+All same-parity edges would have length two, so at most one can
+occur. A split of sizes $r,N-r$ permits $2^{r(N-r)}$ choices of
+cross edges and at most $1+\binom N2$ choices within parts. Thus
+\begin{equation}\label{upper}
+ b_N\le a_N\le 2^N\left(1+\binom N2\right)2^{\lfloor N^2/4\rfloor}.
+\end{equation}
+
+For the lower bound we first realize every bipartite graph using
+distinct lengths on one circle. For parts of sizes $r,s\ge1$ choose
+$2rs$ primes $a+td$ in increasing arithmetic progression, starting
+with $t=0$, by~\cite{GT}. Give the two parts labels
+\[
+ x_i=(r-1-i)d,\qquad y_j=a+(r-1+jr)d
+       \qquad (0\le i<r,\ 0\le j<s).
+\]
+All right labels exceed all left labels. On the complete bipartite
+graph the differences $y_j-x_i=a+(i+jr)d$ exhaust the first $rs$
+terms without repetition. Their reflections in the progression
+are the remaining $rs$ primes. Thus $2a+(2rs-1)d$ supports every
+subgraph with distinct edge lengths.
+
+Now take $r=\lfloor N/2\rfloor$, $s=N-r$ and fix the two parts.
+Choose cross edges independently with probability $1/2$. If the
+graph is disconnected, some set of $1\le t\le N/2$ vertices has
+no edge to its complement. When it contains $u$ left and $v$ right
+vertices, the number of potential edges to the complement is
+\[
+ u(s-v)+v(r-u)\ \ge\ tr-t^2/2\ \ge\ t(N/4-1).
+\]
+By a union bound the failure probability is at most
+$\sum_{t=1}^{\lfloor N/2\rfloor}(N2^{1-N/4})^t=o(1)$.
+Each connected bipartite graph determines its bipartition up to
+exchange. Consequently
+\[
+ b_N\ge \tfrac12(1-o(1))\binom{N}{r}\,2^{rs}.
+\]
+Use $\binom Nr\ge 2^N/(N+1)$ and $rs=\lfloor N^2/4\rfloor$
+to obtain the two estimates. There are at least
+$2^{\binom N2-N+1}$ connected graphs, by requiring all edges of
+one spanning star. Dividing~\eqref{upper} by this lower bound
+gives the claimed limit in both settings.
+\end{proof}
+
+The conclusion about proportions also holds for isomorphism classes.
+There are at least $2^{\binom N2-N+1}/N!$ connected isomorphism
+classes, while at most $a_N$ classes qualify. Since $\log_2(N!)\le
+N\log_2 N$, the quadratic gap in the exponents still gives a zero limit.
+
+\head{7}{Verification and scope}
+
+The accompanying Lean 4 file checks reflection, the equivalence of a
+cut and a prime sum, and the strict increase under alternating sums.
+For the Petersen graphs, \texttt{two\_circles} and
+\texttt{one\_circle\_three} verify the explicit constructions including
+injectivity, primality and the prime on the other side of each cut.
+The declarations \texttt{conjecture\_one} and \texttt{conjecture\_two}
+state the two existence results. The declaration \texttt{three\_books}
+checks the obstruction in Proposition~\ref{books} after translating the
+common vertex to zero. The geometric, general bandwidth, counting
+and limit-graph arguments and the minimum-circumference lower bounds
+are written proofs.
+
+The \href{https://github.com/NewKingbol/prime-cuts-and-prime-distance-graphs}{repository}
+pins Lean and Mathlib. From its root run
+\begin{verbatim}
+lake exe cache get
+lake env lean -DwarningAsError=true lean/PrimeCuts.lean
+\end{verbatim}
+The fourteen axiom reports use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\smallskip
+{\small\noindent\textbf{AI assistance.}
+OpenAI Codex (model \texttt{gpt-6.3-astra}) assisted with the
+constructions, the Lean proofs and the manuscript.\par}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{GT}
+B. Green and T. Tao,
+\emph{The primes contain arbitrarily long arithmetic progressions},
+Ann. of Math. (2) \textbf{167} (2008), 481--547.
+\href{https://doi.org/10.4007/annals.2008.167.481}{doi:10.4007/annals.2008.167.481}.
+
+\bibitem{LSW}
+J. D. Laison, C. Starr and A. Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://arxiv.org/abs/2106.02177}{arXiv:2106.02177}.
+
+\bibitem{Pir}
+A. Parthiban, G. Samdanielthompson, A. A. Pir and I. Ul Haq,
+\emph{Some results on prime and distinct prime distance labeling of graphs},
+Int. J. Eng. Adv. Technol. \textbf{9}, no.~1S4 (2019), 1007--1009.
+\href{https://doi.org/10.35940/ijeat.a1216.1291s419}{doi:10.35940/ijeat.A1216.1291S419}.
+
+\bibitem{Chapter}
+A. A. Pir and A. Parthiban,
+\emph{Prime distance graphs and applications of graph labeling:
+a modelling approach}, Recent Advances in Mathematical Research
+and Computer Science \textbf{10} (2022), 52--58.
+\href{https://doi.org/10.9734/bpi/ramrcs/v10/2773c}{doi:10.9734/bpi/ramrcs/v10/2773c}.
+
+\bibitem{Sri}
+B. Sripathy, G. Leena Rosalind Mary, N. Vallabhaneni, P. Selvaraju,
+R. Dayal, A. Parthiban and A. S. Dubey,
+\emph{Further results on finite prime distance graphs},
+Global and Stochastic Analysis \textbf{11}, no.~4 (2024), 103--112.
+\href{https://doi.org/10.64837/gsa.11.4.10}{doi:10.64837/gsa.11.4.10}.
+\end{thebibliography}
+\end{document}
